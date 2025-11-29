@@ -15,7 +15,7 @@ class Config:
     pr_number: int
     github_token: str
     gemini_api_key: str
-    model: str = os.environ.get("PR_REVIEW_MODEL", "gemini-1.5-flash")
+    model: str = os.environ.get("PR_REVIEW_MODEL", "gemini-2.0-flash")
     max_comments: int = int(os.environ.get("PR_REVIEW_MAX_COMMENTS", "12"))
     chunk_size: int = int(os.environ.get("PR_REVIEW_CHARS_PER_CHUNK", "2500"))
 

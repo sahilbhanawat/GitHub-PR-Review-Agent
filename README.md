@@ -50,7 +50,7 @@ Environment variables (can be set in the workflow):
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `PR_REVIEW_MODEL` | `gemini-1.5-flash` | Gemini model for review |
+| `PR_REVIEW_MODEL` | `gemini-2.0-flash` | Gemini model for review |
 | `PR_REVIEW_MAX_COMMENTS` | `12` | Cap for inline comments per review |
 | `PR_REVIEW_CHARS_PER_CHUNK` | `2500` | Approximate characters per diff chunk |
 
