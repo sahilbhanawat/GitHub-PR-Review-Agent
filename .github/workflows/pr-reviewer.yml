@@ -27,6 +27,7 @@ jobs:
 
       - name: Run AI reviewer
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PR_REVIEW_MODEL: ${{ vars.PR_REVIEW_MODEL || 'gemini-1.5-flash' }}
           PR_REVIEW_MAX_COMMENTS: ${{ vars.PR_REVIEW_MAX_COMMENTS || '12' }}
