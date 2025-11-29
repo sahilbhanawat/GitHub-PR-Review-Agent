@@ -187,19 +187,24 @@ def chunk_text(text: str, limit: int) -> Iterable[str]:
 
 
 def parse_ai_response(raw: str, default_path: str, valid_lines: set) -> List[dict]:
+    # --- CHANGE START: Clean Markdown formatting ---
+    clean_raw = raw.replace("```json", "").replace("```", "").strip()
+    # --- CHANGE END ---
+    
     try:
-        data = json.loads(raw)
+        data = json.loads(clean_raw)
     except json.JSONDecodeError:
+        print(f"Failed to parse JSON for {default_path}. Raw output:\n{raw}") # Added logging
         return []
 
     findings: List[dict] = []
-    allowed = valid_lines
+    # ... (Rest of the function remains the same)
     for entry in data:
         line = entry.get("line")
         comment = entry.get("comment")
         if not isinstance(line, int) or not isinstance(comment, str):
             continue
-        if allowed and line not in allowed:
+        if valid_lines and line not in valid_lines:
             continue
 
         findings.append(
@@ -211,7 +216,6 @@ def parse_ai_response(raw: str, default_path: str, valid_lines: set) -> List[dic
             }
         )
     return findings
-
 
 def build_summary(findings: Sequence[dict]) -> str:
     if not findings:
